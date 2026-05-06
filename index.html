@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bravío Performance | Agencia de Marketing con IA y Estrategia</title>
+<meta name="description" content="Bravío Performance: Elevamos tu negocio con IA, estrategia creativa y resultados reales. La agencia de performance con estándares de excelencia Disney.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #060608;
+  --surface: #0e0e12;
+  --surface2: #16161c;
+  --purple: #7B2FFF;
+  --purple-mid: #9B4FFF;
+  --purple-light: #C084FC;
+  --white: #F5F5FF;
+  --muted: #7070A0;
+  --border: rgba(123,47,255,0.15);
+  --border-soft: rgba(255,255,255,0.06);
+  --glow: 0 0 60px rgba(123,47,255,0.2);
+  --r: 18px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* NOISE */
+body::after {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:999;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:.4;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 64px;
+  backdrop-filter: blur(24px);
+  background: rgba(6,6,8,0.85);
+  border-bottom: 1px solid var(--border-soft);
+  transition: padding .3s;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none;
+}
+.nav-logo-text {
+  font-size: 20px; font-weight: 900; letter-spacing: -.03em; color: var(--white);
+}
+.nav-logo-text span { color: var(--purple-light); }
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a { color: var(--muted); font-size: 13px; font-weight: 700; text-decoration: none; letter-spacing: .05em; text-transform: uppercase; transition: color .2s; }
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--purple), var(--purple-mid));
+  color: #fff !important; padding: 10px 26px; border-radius: 100px;
+  font-size: 13px !important; font-weight: 800 !important;
+  text-transform: uppercase; letter-spacing: .08em;
+  box-shadow: 0 0 24px rgba(123,47,255,0.4);
+  transition: transform .2s, box-shadow .2s;
+}
+.nav-cta:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(123,47,255,0.6); }
+.burger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+.burger span { display:block; width:24px; height:2px; background:var(--white); border-radius:2px; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 140px 64px 80px;
+  position: relative; overflow: hidden;
+}
+.hero-glow {
+  position: absolute; top: -10%; right: -5%;
+  width: 700px; height: 700px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(123,47,255,0.18) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-glow2 {
+  position: absolute; bottom: -10%; left: -5%;
+  width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(168,85,247,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+/* Dot grid */
+.hero-dots {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(circle, rgba(123,47,255,0.25) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 80% 80% at 60% 50%, black 0%, transparent 100%);
+}
+
+.hero-inner {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  max-width: 1200px; margin: 0 auto; width: 100%;
+}
+.hero-left {}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(123,47,255,0.12);
+  border: 1px solid rgba(123,47,255,0.3);
+  border-radius: 100px; padding: 6px 18px; margin-bottom: 28px;
+  opacity: 0; animation: up .6s .1s forwards;
+}
+.badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--purple-light); animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+.hero-badge span { font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--purple-light); }
+
+h1.hero-h1 {
+  font-size: clamp(42px, 5.5vw, 80px);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -.04em;
+  margin-bottom: 24px;
+  opacity: 0; animation: up .7s .25s forwards;
+}
+h1.hero-h1 .hl { color: var(--purple-light); }
+
+.hero-sub {
+  font-size: 16px; font-weight: 500; color: var(--muted);
+  max-width: 500px; line-height: 1.75;
+  margin-bottom: 40px;
+  opacity: 0; animation: up .7s .4s forwards;
+}
+
+.hero-btns {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  opacity: 0; animation: up .7s .55s forwards;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--purple), var(--purple-mid));
+  color: #fff; padding: 16px 36px; border-radius: 100px;
+  font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 14px;
+  letter-spacing: .05em; text-transform: uppercase;
+  text-decoration: none; border: none; cursor: pointer;
+  box-shadow: 0 0 36px rgba(123,47,255,0.45);
+  display: inline-flex; align-items: center; gap: 10px;
+  transition: transform .2s, box-shadow .2s;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 56px rgba(123,47,255,0.65); }
+.btn-ghost {
+  background: transparent; color: var(--white);
+  padding: 16px 36px; border-radius: 100px;
+  font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px;
+  letter-spacing: .05em; text-transform: uppercase;
+  text-decoration: none; border: 1px solid var(--border-soft);
+  cursor: pointer; transition: border-color .2s, background .2s;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.18); background: rgba(255,255,255,0.04); }
+
+.hero-stats {
+  display: flex; gap: 36px; margin-top: 56px;
+  opacity: 0; animation: up .7s .7s forwards;
+}
+.stat { border-left: 3px solid var(--purple); padding-left: 16px; }
+.stat-val { font-size: 30px; font-weight: 900; letter-spacing: -.03em; }
+.stat-val b { color: var(--purple-light); }
+.stat-lbl { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+
+/* Logo lado derecho */
+.hero-right {
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; animation: fadeIn 1s .5s forwards;
+}
+.hero-logo-wrap {
+  width: 340px; height: 340px;
+  background: radial-gradient(circle at center, rgba(123,47,255,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.hero-logo-wrap::before {
+  content:''; position:absolute; inset:-2px; border-radius:50%;
+  background: conic-gradient(from 0deg, var(--purple), transparent, var(--purple-mid), transparent, var(--purple));
+  padding: 1px;
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1px), black 100%);
+  animation: spin 8s linear infinite;
+}
+@keyframes spin { to{transform:rotate(360deg)} }
+
+@keyframes up { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+/* ── SECCIÓN GENÉRICA ── */
+section { padding: 100px 64px; }
+.section-label {
+  font-size: 11px; font-weight: 800; letter-spacing: .25em; text-transform: uppercase;
+  color: var(--purple-light); margin-bottom: 12px;
+}
+.section-title {
+  font-size: clamp(30px, 4vw, 52px); font-weight: 900; letter-spacing: -.03em;
+  line-height: 1.1; margin-bottom: 16px;
+}
+.section-sub {
+  color: var(--muted); font-size: 16px; font-weight: 500;
+  max-width: 560px; line-height: 1.75; margin-bottom: 60px;
+}
+
+/* ── DISNEY EXPERIENCE ── */
+#disney { background: var(--surface); position: relative; overflow: hidden; }
+#disney::before {
+  content:''; position:absolute; top:-200px; right:-200px;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(123,47,255,0.1) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.disney-intro {
+  max-width: 800px; margin-bottom: 72px;
+}
+.disney-intro blockquote {
+  font-size: clamp(20px, 2.5vw, 28px); font-weight: 800;
+  letter-spacing: -.02em; line-height: 1.4;
+  border-left: 4px solid var(--purple);
+  padding-left: 28px;
+  color: var(--white);
+  margin-top: 24px;
+}
+.disney-intro blockquote em { color: var(--purple-light); font-style: normal; }
+
+.disney-pillars {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  margin-bottom: 56px;
+}
+.pillar {
+  background: var(--surface2); border: 1px solid var(--border-soft);
+  border-radius: var(--r); padding: 36px 28px;
+  position: relative; overflow: hidden;
+  transition: transform .3s, border-color .3s;
+}
+.pillar::after {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background: linear-gradient(90deg, var(--purple), var(--purple-light));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .4s ease;
+}
+.pillar:hover { transform: translateY(-6px); border-color: rgba(123,47,255,0.3); }
+.pillar:hover::after { transform: scaleX(1); }
+.pillar-num {
+  font-size: 48px; font-weight: 900; letter-spacing: -.05em;
+  color: rgba(123,47,255,0.2); line-height: 1; margin-bottom: 16px;
+}
+.pillar h3 { font-size: 18px; font-weight: 900; margin-bottom: 10px; letter-spacing: -.02em; }
+.pillar p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+.disney-promise {
+  background: linear-gradient(135deg, rgba(123,47,255,0.12), rgba(168,85,247,0.06));
+  border: 1px solid rgba(123,47,255,0.25);
+  border-radius: var(--r); padding: 48px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+}
+.disney-promise h3 {
+  font-size: clamp(22px, 2.5vw, 32px); font-weight: 900; letter-spacing: -.03em;
+  margin-bottom: 16px;
+}
+.disney-promise h3 span { color: var(--purple-light); }
+.disney-promise p { color: var(--muted); font-size: 15px; line-height: 1.75; }
+.promise-items { display: flex; flex-direction: column; gap: 16px; }
+.promise-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  background: rgba(255,255,255,0.03); border-radius: 12px; padding: 16px 20px;
+  border: 1px solid var(--border-soft);
+}
+.promise-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+.promise-item h4 { font-size: 14px; font-weight: 800; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .05em; }
+.promise-item p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+/* ── SERVICES ── */
+#services { background: var(--bg); }
+.services-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+}
+.svc {
+  background: var(--surface2); border: 1px solid var(--border-soft);
+  border-radius: var(--r); padding: 40px 36px;
+  transition: transform .3s, box-shadow .3s;
+  position: relative; overflow: hidden;
+}
+.svc:hover { transform: translateY(-6px); box-shadow: var(--glow); }
+.svc-icon {
+  width: 54px; height: 54px; border-radius: 14px;
+  background: rgba(123,47,255,0.12); border: 1px solid rgba(123,47,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 24px;
+}
+.svc h3 { font-size: 22px; font-weight: 900; letter-spacing: -.03em; margin-bottom: 12px; }
+.svc p { color: var(--muted); font-size: 14px; line-height: 1.75; margin-bottom: 24px; }
+.svc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  padding: 4px 14px; border-radius: 100px;
+  background: rgba(123,47,255,0.1); border: 1px solid rgba(123,47,255,0.2);
+  color: var(--purple-light);
+}
+
+/* ── PROCESS ── */
+#process { background: var(--surface); }
+.process-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  position: relative;
+}
+.process-grid::before {
+  content:''; position:absolute; top:32px; left:10%; right:10%; height:1px;
+  background: linear-gradient(90deg, transparent, var(--purple), var(--purple-light), var(--purple), transparent);
+}
+.proc-step { padding: 0 20px 0 0; }
+.proc-circle {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple), var(--purple-mid));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 900; color: #fff;
+  position: relative; z-index: 1; margin-bottom: 28px;
+  box-shadow: 0 0 24px rgba(123,47,255,0.5);
+}
+.proc-step h4 { font-size: 16px; font-weight: 900; letter-spacing: -.02em; margin-bottom: 10px; }
+.proc-step p { color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+/* ── DIFERENCIADORES ── */
+#diff { background: var(--bg); }
+.diff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.diff-card {
+  background: var(--surface2); border: 1px solid var(--border-soft);
+  border-radius: var(--r); padding: 32px 28px;
+  transition: border-color .3s, transform .3s;
+}
+.diff-card:hover { border-color: rgba(123,47,255,0.35); transform: translateY(-4px); }
+.diff-card .ico { font-size: 32px; margin-bottom: 16px; }
+.diff-card h4 { font-size: 16px; font-weight: 900; margin-bottom: 10px; letter-spacing: -.01em; }
+.diff-card p { color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+/* ── CASES ── */
+#cases { background: var(--surface); }
+.cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.case-card {
+  background: var(--surface2); border: 1px solid var(--border-soft);
+  border-radius: var(--r); padding: 36px 30px;
+  transition: transform .3s;
+}
+.case-card:hover { transform: translateY(-4px); }
+.case-ind {
+  font-size: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--purple-light); margin-bottom: 14px;
+}
+.case-card h3 { font-size: 18px; font-weight: 900; letter-spacing: -.02em; margin-bottom: 12px; }
+.case-card p { color: var(--muted); font-size: 13px; line-height: 1.7; margin-bottom: 28px; }
+.case-nums { display: flex; gap: 20px; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid var(--border-soft); }
+.case-num .val { font-size: 26px; font-weight: 900; letter-spacing: -.03em; color: var(--purple-light); }
+.case-num .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+
+/* ── PLANS ── */
+#plans { background: var(--bg); }
+.plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
+.plan-card {
+  background: var(--surface2); border: 1px solid var(--border-soft);
+  border-radius: var(--r); padding: 36px 30px;
+  transition: transform .3s;
+}
+.plan-card.hot {
+  border-color: rgba(123,47,255,0.4);
+  background: linear-gradient(160deg, rgba(123,47,255,0.08) 0%, var(--surface2) 60%);
+  box-shadow: 0 0 60px rgba(123,47,255,0.12);
+  position: relative;
+}
+.plan-card.hot::before {
+  content:'Más elegido';
+  position:absolute; top:-13px; left:50%; transform:translateX(-50%);
+  background: linear-gradient(90deg, var(--purple), var(--purple-mid));
+  color:#fff; font-size:10px; font-weight:900; letter-spacing:.15em; text-transform:uppercase;
+  padding:4px 18px; border-radius:100px;
+}
+.plan-card:hover { transform: translateY(-4px); }
+.plan-tier { font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.plan-name { font-size: 28px; font-weight: 900; letter-spacing: -.04em; margin-bottom: 8px; }
+.plan-desc { color: var(--muted); font-size: 13px; margin-bottom: 28px; line-height: 1.6; }
+.plan-features { list-style: none; margin-bottom: 32px; }
+.plan-features li {
+  display: flex; align-items: flex-start; gap: 12px;
+  font-size: 13px; color: var(--muted); font-weight: 600;
+  padding: 9px 0; border-bottom: 1px solid var(--border-soft);
+}
+.plan-features li::before { content: '▸'; color: var(--purple-light); flex-shrink:0; }
+
+/* ── TESTIMONIOS ── */
+#testimonials { background: var(--surface); }
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.testi {
+  background: var(--surface2); border: 1px solid var(--border-soft);
+  border-radius: var(--r); padding: 32px 28px;
+  transition: border-color .3s;
+}
+.testi:hover { border-color: rgba(123,47,255,0.3); }
+.stars { color: #A855F7; letter-spacing: 3px; font-size: 14px; margin-bottom: 14px; }
+.testi-quote { font-size: 14px; line-height: 1.75; color: var(--white); font-weight: 500; margin-bottom: 24px; font-style: italic; }
+.testi-person { display: flex; align-items: center; gap: 14px; }
+.avatar {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple), var(--purple-light));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 900; color: #fff; flex-shrink: 0;
+}
+.testi-name { font-size: 14px; font-weight: 800; }
+.testi-role { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+/* ── CTA FINAL ── */
+#cta {
+  background: var(--bg); text-align: center;
+  padding: 120px 64px; position: relative; overflow: hidden;
+}
+#cta::before {
+  content:''; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width: 800px; height: 400px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(123,47,255,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+#cta h2 {
+  font-size: clamp(36px, 5vw, 68px); font-weight: 900; letter-spacing: -.04em;
+  line-height: 1.05; margin-bottom: 20px; position: relative; z-index:1;
+}
+#cta h2 span { color: var(--purple-light); }
+#cta p {
+  color: var(--muted); font-size: 17px; max-width: 500px;
+  margin: 0 auto 48px; line-height: 1.7; position: relative; z-index:1;
+}
+.cta-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; z-index:1; }
+
+.cta-trust {
+  margin-top: 48px; display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+  position: relative; z-index:1;
+}
+.trust-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--muted); font-weight: 700;
+}
+.trust-item::before { content:'✓'; color: var(--purple-light); font-size: 14px; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--surface); border-top: 1px solid var(--border-soft);
+  padding: 64px 64px 32px;
+}
+.footer-top {
+  display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px;
+}
+.footer-brand-desc {
+  color: var(--muted); font-size: 13px; margin-top: 16px; line-height: 1.75; max-width: 260px;
+}
+.footer-tagline {
+  font-size: 10px; font-weight: 800; letter-spacing: .25em; text-transform: uppercase;
+  color: var(--purple-light); margin-top: 8px;
+}
+.footer-col h5 {
+  font-size: 11px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 20px;
+}
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 12px; }
+.footer-col a { color: var(--muted); font-size: 13px; font-weight: 600; text-decoration: none; transition: color .2s; }
+.footer-col a:hover { color: var(--white); }
+.footer-bottom {
+  border-top: 1px solid var(--border-soft); padding-top: 28px;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.footer-bottom p { color: var(--muted); font-size: 12px; font-weight: 600; }
+
+/* ── WA FLOAT ── */
+.wa-float {
+  position: fixed; bottom: 28px; right: 28px; z-index: 800;
+  width: 62px; height: 62px; border-radius: 50%;
+  background: #25d366;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 32px rgba(37,211,102,0.45);
+  text-decoration: none; transition: transform .2s, box-shadow .2s;
+}
+.wa-float:hover { transform: scale(1.08); box-shadow: 0 12px 40px rgba(37,211,102,0.6); }
+.wa-float svg { width: 30px; height: 30px; fill: #fff; }
+
+/* ── SCROLL REVEAL ── */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s, transform .7s; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── MOBILE NAV ── */
+.mob-nav {
+  display: none; position: fixed; inset: 0;
+  background: rgba(6,6,8,0.98); z-index: 850;
+  flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+}
+.mob-nav.open { display: flex; }
+.mob-nav a { font-size: 28px; font-weight: 900; letter-spacing: -.03em; color: var(--white); text-decoration: none; }
+.mob-nav .close { position: absolute; top: 24px; right: 24px; background: none; border: none; color: var(--white); font-size: 30px; cursor: pointer; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 60px; }
+  .hero-right { display: none; }
+  .disney-pillars { grid-template-columns: repeat(2,1fr); }
+  .disney-promise { grid-template-columns: 1fr; }
+  .services-grid, .plans-grid, .cases-grid, .testi-grid, .diff-grid { grid-template-columns: repeat(2,1fr); }
+  .process-grid { grid-template-columns: repeat(2,1fr); gap: 32px; }
+  .process-grid::before { display: none; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .burger { display: flex; }
+  section { padding: 70px 24px; }
+  #hero { padding: 120px 24px 60px; }
+  .services-grid, .plans-grid, .cases-grid, .testi-grid, .diff-grid, .disney-pillars { grid-template-columns: 1fr; }
+  .process-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .footer-top { grid-template-columns: 1fr; }
+  .hero-stats { flex-direction: column; gap: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <!-- Bravío logo SVG inline -->
+    <svg width="38" height="38" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="100" height="100" rx="16" fill="#060608"/>
+      <!-- B letter -->
+      <path d="M28 22h26c8 0 14 5 14 12 0 4-2 7-5 9 4 2 7 6 7 11 0 8-6 14-15 14H28V22z" fill="white"/>
+      <path d="M36 30v14h17c3.5 0 6-2.5 6-7s-2.5-7-6-7H36z" fill="#060608"/>
+      <path d="M36 52v14h18c3.8 0 6.5-2.8 6.5-7s-2.7-7-6.5-7H36z" fill="#060608"/>
+      <!-- Arrow -->
+      <path d="M18 38l14 12-14 12V38z" fill="url(#pg)"/>
+      <defs><linearGradient id="pg" x1="18" y1="38" x2="32" y2="62" gradientUnits="userSpaceOnUse"><stop stop-color="#7B2FFF"/><stop offset="1" stop-color="#C084FC"/></linearGradient></defs>
+    </svg>
+    <div class="nav-logo-text">BRAVÍO <span>PERFORMANCE</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#disney">Experiencia</a></li>
+    <li><a href="#services">Servicios</a></li>
+    <li><a href="#cases">Casos</a></li>
+    <li><a href="#plans">Planes</a></li>
+    <li><a href="#cta" class="nav-cta">Empezar →</a></li>
+  </ul>
+  <div class="burger" onclick="openNav()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mob-nav" id="mobNav">
+  <button class="close" onclick="closeNav()">✕</button>
+  <a href="#disney" onclick="closeNav()">Experiencia</a>
+  <a href="#services" onclick="closeNav()">Servicios</a>
+  <a href="#cases" onclick="closeNav()">Casos</a>
+  <a href="#plans" onclick="closeNav()">Planes</a>
+  <a href="#cta" onclick="closeNav()" style="color:var(--purple-light)">Quiero escalar →</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>IA · Estrategia · Creatividad · Resultados</span>
+      </div>
+      <h1 class="hero-h1">
+        Resultados reales.<br>
+        Experiencia <span class="hl">extraordinaria.</span>
+      </h1>
+      <p class="hero-sub">
+        Somos la agencia de performance que combina inteligencia artificial, creatividad y una obsesión por la experiencia del cliente digna de Disney. Cada peso invertido, trabajando por vos.
+      </p>
+      <div class="hero-btns">
+        <a href="https://wa.me/541159484536?text=Hola!%20Me%20interesa%20saber%20más%20sobre%20Bravío%20Performance" target="_blank" class="btn-primary">
+          💬 Quiero más ventas
+        </a>
+        <a href="#cases" class="btn-ghost">Ver resultados →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-val">4<b>×</b></div>
+          <div class="stat-lbl">ROAS promedio</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">-<b>40%</b></div>
+          <div class="stat-lbl">CPL reducido</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">+<b>100</b></div>
+          <div class="stat-lbl">Campañas optimizadas</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-logo-wrap">
+        <img src="assets/logo.png" alt="Bravío Performance Logo" style="width:260px; height:260px; object-fit:contain; border-radius:50%; position:relative; z-index:2;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISNEY EXPERIENCE -->
+<section id="disney">
+  <div class="section-label reveal">Nuestra filosofía</div>
+  <div class="disney-intro reveal">
+    <div class="section-title">La diferencia no es solo el resultado.<br>Es cómo te sentís en el camino.</div>
+    <blockquote>
+      "Hacemos que cada cliente se sienta como el <em>único</em> cliente.<br>
+      Eso es lo que Disney llama magia.<br>Nosotros lo llamamos estándar."
+    </blockquote>
+  </div>
+
+  <div class="disney-pillars">
+    <div class="pillar reveal">
+      <div class="pillar-num">01</div>
+      <h3>Primera impresión perfecta</h3>
+      <p>Desde el primer contacto hasta el onboarding, diseñamos cada touchpoint para que la experiencia sea clara, cálida y profesional. Sin fricción. Sin demoras inexplicables.</p>
+    </div>
+    <div class="pillar reveal">
+      <div class="pillar-num">02</div>
+      <h3>Anticipación proactiva</h3>
+      <p>No esperamos que preguntes. Te informamos antes. Actualizaciones semanales, alertas ante cambios de plataforma y recomendaciones preventivas antes de que sean problemas.</p>
+    </div>
+    <div class="pillar reveal">
+      <div class="pillar-num">03</div>
+      <h3>Cada detalle importa</h3>
+      <p>Disney no deja nada al azar. Nosotros tampoco. Desde el copy de un anuncio hasta cómo redactamos un reporte, cada elemento está pensado para transmitir excelencia.</p>
+    </div>
+    <div class="pillar reveal">
+      <div class="pillar-num">04</div>
+      <h3>Personalización real</h3>
+      <p>No usamos plantillas de comunicación ni estrategias de copy-paste. Tu negocio es único, tu estrategia también. Te hablamos por tu nombre y conocemos tu industria.</p>
+    </div>
+    <div class="pillar reveal">
+      <div class="pillar-num">05</div>
+      <h3>Respuesta en tiempo humano</h3>
+      <p>Nada de "te respondo la semana que viene". Comprometemos tiempos de respuesta claros y los cumplimos. Acceso directo al equipo, sin intermediarios ni burocracia.</p>
+    </div>
+    <div class="pillar reveal">
+      <div class="pillar-num">06</div>
+      <h3>El cliente siempre es el héroe</h3>
+      <p>Nosotros somos el guía. Vos sos quien lleva el negocio adelante. Nuestro trabajo es hacerte quedar bien frente a tu equipo, tus socios y tus inversores.</p>
+    </div>
+  </div>
+
+  <div class="disney-promise reveal">
+    <div>
+      <h3>El <span>Estándar Bravío</span>:<br>lo que siempre podés esperar de nosotros</h3>
+      <p style="color:var(--muted);font-size:15px;line-height:1.75;margin-top:12px;">
+        Construimos relaciones a largo plazo, no contratos. El negocio del cliente que crece, crece con nosotros. Por eso nos importa tanto cómo te sentís en el proceso como los números que entregamos.
+      </p>
+    </div>
+    <div class="promise-items">
+      <div class="promise-item">
+        <div class="promise-icon">📅</div>
+        <div>
+          <h4>Reunión semanal o bisemanal</h4>
+          <p>Revisamos resultados, alineamos estrategia y respondemos todas tus dudas. Sin cancelaciones sin aviso.</p>
+        </div>
+      </div>
+      <div class="promise-item">
+        <div class="promise-icon">📊</div>
+        <div>
+          <h4>Dashboard en tiempo real</h4>
+          <p>Acceso 24/7 a tus métricas. Sabés exactamente qué pasa con tu dinero, siempre.</p>
+        </div>
+      </div>
+      <div class="promise-item">
+        <div class="promise-icon">💬</div>
+        <div>
+          <h4>Respuesta en menos de 4 horas hábiles</h4>
+          <p>Canal directo con el equipo. Sin tickets de soporte, sin formularios, sin esperas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label reveal">Servicios</div>
+  <div class="section-title reveal">Todo lo que necesitás<br>para escalar con precisión</div>
+  <p class="section-sub reveal">No somos una agencia de todo-un-poco. Somos especialistas en performance con IA aplicada a cada decisión.</p>
+  <div class="services-grid">
+    <div class="svc reveal">
+      <div class="svc-icon">📡</div>
+      <h3>Paid Media Estratégico</h3>
+      <p>Estructura, segmentación y optimización de campañas en Meta, Google, TikTok y LinkedIn. Cada peso invertido tiene un objetivo claro y métricas de control en tiempo real.</p>
+      <div class="svc-chips">
+        <span class="chip">Meta Ads</span><span class="chip">Google Ads</span><span class="chip">TikTok</span><span class="chip">LinkedIn</span>
+      </div>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-icon">🤖</div>
+      <h3>IA Aplicada a Campañas</h3>
+      <p>Automatización de presupuestos, audiencias predictivas, creatividades dinámicas y modelos de machine learning que optimizan 24/7 sin intervención manual constante.</p>
+      <div class="svc-chips">
+        <span class="chip">Automatización</span><span class="chip">ML</span><span class="chip">Predicción</span><span class="chip">Dynamic Ads</span>
+      </div>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-icon">🎨</div>
+      <h3>Creatividad de Performance</h3>
+      <p>Copies y visuales diseñados para convertir, no para ganar premios. A/B testing continuo, UGC, video ads y creatividades generadas con IA para testear a velocidad sin precedentes.</p>
+      <div class="svc-chips">
+        <span class="chip">Copies</span><span class="chip">Visuales</span><span class="chip">Video Ads</span><span class="chip">A/B Testing</span>
+      </div>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-icon">📊</div>
+      <h3>Analytics & Optimización</h3>
+      <p>Tracking avanzado, modelos de atribución personalizados, análisis de cohortes y reportes ejecutivos que muestran exactamente qué mueve la aguja en tu negocio.</p>
+      <div class="svc-chips">
+        <span class="chip">GA4</span><span class="chip">Atribución</span><span class="chip">Dashboards</span><span class="chip">Cohortes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label reveal">Metodología</div>
+  <div class="section-title reveal">Cómo trabajamos:<br>sin zonas grises</div>
+  <p class="section-sub reveal">Un proceso claro donde sabés exactamente en qué etapa estás y qué se está haciendo con tu inversión.</p>
+  <div class="process-grid">
+    <div class="proc-step reveal">
+      <div class="proc-circle">01</div>
+      <h4>Diagnóstico sin filtros</h4>
+      <p>Auditamos cuenta, negocio y competencia. Te decimos la verdad aunque no sea lo que querés escuchar. Sin diagnósticos genéricos.</p>
+    </div>
+    <div class="proc-step reveal">
+      <div class="proc-circle">02</div>
+      <h4>Estrategia a medida</h4>
+      <p>Diseñamos un plan personalizado: canales, presupuesto, audiencias, creatividades. Todo basado en tu industria y tus objetivos reales.</p>
+    </div>
+    <div class="proc-step reveal">
+      <div class="proc-circle">03</div>
+      <h4>Lanzamiento con IA</h4>
+      <p>Activamos con automatización inteligente. Nuestros modelos empiezan a aprender y optimizar desde las primeras horas. Velocidad + precisión.</p>
+    </div>
+    <div class="proc-step reveal">
+      <div class="proc-circle">04</div>
+      <h4>Escala continua</h4>
+      <p>Iteramos semana a semana. Escalamos lo que funciona, cortamos lo que no. El objetivo es que cada mes inviertás más porque ganás más.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIFF -->
+<section id="diff">
+  <div class="section-label reveal">Diferenciadores</div>
+  <div class="section-title reveal">Por qué Bravío y<br>no otra agencia</div>
+  <p class="section-sub reveal">El mercado está lleno de promesas. Nosotros preferimos que hablen los números y la experiencia de nuestros clientes.</p>
+  <div class="diff-grid">
+    <div class="diff-card reveal"><div class="ico">🧠</div><h4>IA + Criterio Estratégico</h4><p>La tecnología procesa escala. El equipo humano toma decisiones. La combinación perfecta para resultados reales.</p></div>
+    <div class="diff-card reveal"><div class="ico">🎯</div><h4>Obsesión por el ROAS</h4><p>Medimos éxito en ventas y retorno, no en alcance o impresiones. Cada decisión tiene una métrica de negocio detrás.</p></div>
+    <div class="diff-card reveal"><div class="ico">🔍</div><h4>Transparencia total</h4><p>Acceso en tiempo real a tus campañas y gastos. Sin cajas negras, sin excusas, sin letra chica.</p></div>
+    <div class="diff-card reveal"><div class="ico">⚡</div><h4>72hs de lanzamiento</h4><p>De briefing a campaña activa en 3 días hábiles. El mercado no espera. Nosotros tampoco.</p></div>
+    <div class="diff-card reveal"><div class="ico">🌟</div><h4>Experiencia Disney</h4><p>Cada interacción está diseñada para que te sientas en las mejores manos. Servicio de alto nivel en cada contacto.</p></div>
+    <div class="diff-card reveal"><div class="ico">📈</div><h4>Sistemas, no campañas</h4><p>Construimos estructuras que escalan. El objetivo no es el mes que viene, es el próximo año.</p></div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section id="cases">
+  <div class="section-label reveal">Casos de éxito</div>
+  <div class="section-title reveal">Resultados concretos,<br>no presentaciones lindas</div>
+  <p class="section-sub reveal">Ejemplos de lo que logramos cuando la estrategia, la IA y la experiencia del cliente trabajan juntos.</p>
+  <div class="cases-grid">
+    <div class="case-card reveal">
+      <div class="case-ind">E-commerce · Moda</div>
+      <h3>De 1.8× a 4.6× ROAS en 90 días</h3>
+      <p>Cuenta desorganizada, alto CPA, creatividades sin testear. Restructuramos todo, implementamos audiencias predictivas y rotación automática de creatividades.</p>
+      <div class="case-nums">
+        <div class="case-num"><div class="val">4.6×</div><div class="lbl">ROAS final</div></div>
+        <div class="case-num"><div class="val">-42%</div><div class="lbl">CPA</div></div>
+        <div class="case-num"><div class="val">+180%</div><div class="lbl">Ventas</div></div>
+      </div>
+    </div>
+    <div class="case-card reveal">
+      <div class="case-ind">B2B · SaaS</div>
+      <h3>Leads calificados al doble con el mismo presupuesto</h3>
+      <p>Empresa con leads de baja calidad y CPL elevado en LinkedIn. Rediseñamos segmentación, funnel y creatividades. 60 días, resultados concretos.</p>
+      <div class="case-nums">
+        <div class="case-num"><div class="val">2×</div><div class="lbl">Leads cal.</div></div>
+        <div class="case-num"><div class="val">-51%</div><div class="lbl">CPL</div></div>
+        <div class="case-num"><div class="val">+65%</div><div class="lbl">Cierre</div></div>
+      </div>
+    </div>
+    <div class="case-card reveal">
+      <div class="case-ind">Retail · Hogar</div>
+      <h3>Escalado 4× manteniendo ROAS positivo</h3>
+      <p>Retailer masivo que quería escalar inversión sin perder eficiencia. Implementamos pujas automatizadas, catálogos dinámicos y análisis predictivo de audiencias.</p>
+      <div class="case-nums">
+        <div class="case-num"><div class="val">4×</div><div class="lbl">Inversión</div></div>
+        <div class="case-num"><div class="val">3.8×</div><div class="lbl">ROAS</div></div>
+        <div class="case-num"><div class="val">+290%</div><div class="lbl">Revenue</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section id="plans">
+  <div class="section-label reveal">Planes</div>
+  <div class="section-title reveal">Elegí el plan<br>que se adapta a tu etapa</div>
+  <p class="section-sub reveal">Sin contratos eternos. Sin letra chica. Trabajamos para que quieras renovar, no porque tengas que hacerlo.</p>
+  <div class="plans-grid">
+    <div class="plan-card reveal">
+      <div class="plan-tier">Etapa inicial</div>
+      <div class="plan-name">Starter</div>
+      <div class="plan-desc">Para negocios que quieren arrancar en medios pagos con el pie derecho.</div>
+      <ul class="plan-features">
+        <li>1 plataforma (Meta o Google)</li>
+        <li>Setup de campañas completo</li>
+        <li>Creatividades básicas (copies + visuales)</li>
+        <li>Reporte mensual ejecutivo</li>
+        <li>Reunión mensual de revisión</li>
+        <li>Acceso a dashboard básico</li>
+      </ul>
+      <a href="https://wa.me/541159484536?text=Hola!%20Me%20interesa%20el%20plan%20Starter%20de%20Bravío" target="_blank" class="btn-ghost" style="display:block;text-align:center;">Quiero empezar →</a>
+    </div>
+    <div class="plan-card hot reveal">
+      <div class="plan-tier">Crecimiento</div>
+      <div class="plan-name">Performance</div>
+      <div class="plan-desc">Para empresas listas para escalar con IA, creatividades y atención premium.</div>
+      <ul class="plan-features">
+        <li>Hasta 3 plataformas de Paid Media</li>
+        <li>IA aplicada: audiencias + pujas automáticas</li>
+        <li>Producción creativa continua + A/B testing</li>
+        <li>Dashboard en tiempo real 24/7</li>
+        <li>Reuniones bisemanales + respuesta 4hs</li>
+        <li>Experiencia cliente estándar Bravío ⭐</li>
+      </ul>
+      <a href="https://wa.me/541159484536?text=Hola!%20Me%20interesa%20el%20plan%20Performance%20de%20Bravío" target="_blank" class="btn-primary" style="display:block;text-align:center;">Quiero más ventas →</a>
+    </div>
+    <div class="plan-card reveal">
+      <div class="plan-tier">Alta inversión</div>
+      <div class="plan-name">Enterprise</div>
+      <div class="plan-desc">Para empresas con inversión alta que necesitan equipo dedicado y resultados a escala.</div>
+      <ul class="plan-features">
+        <li>Todas las plataformas + omnicanal</li>
+        <li>Equipo dedicado: estrategia + creatividad + datos</li>
+        <li>Automatización avanzada + análisis predictivo</li>
+        <li>Modelado de atribución personalizado</li>
+        <li>Soporte prioritario y reuniones semanales</li>
+        <li>Auditoría de funnel completo trimestral</li>
+      </ul>
+      <a href="https://wa.me/541159484536?text=Hola!%20Me%20interesa%20el%20plan%20Enterprise%20de%20Bravío" target="_blank" class="btn-ghost" style="display:block;text-align:center;">Hablar con el equipo →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label reveal">Testimonios</div>
+  <div class="section-title reveal">Lo que dicen quienes<br>ya escalan con Bravío</div>
+  <div class="testi-grid">
+    <div class="testi reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-quote">"Probé varias agencias y siempre me trataron como un número. Con Bravío es diferente: me informan antes de que pregunte, me explican cada decisión y los resultados llegaron en el primer mes. Bajamos el CPA 38% y el equipo estuvo presente en todo momento."</p>
+      <div class="testi-person">
+        <div class="avatar">LM</div>
+        <div>
+          <div class="testi-name">Laura Méndez</div>
+          <div class="testi-role">CEO · Tienda online de moda</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-quote">"Tenemos SaaS B2B y siempre fue difícil generar leads calificados. Bravío restructuró todo, implementó automatización real y los resultados en LinkedIn mejoraron drásticamente. Lo que más valoro es que siempre tengo claro qué se está haciendo y por qué."</p>
+      <div class="testi-person">
+        <div class="avatar">AR</div>
+        <div>
+          <div class="testi-name">Andrés Rivas</div>
+          <div class="testi-role">CMO · Plataforma SaaS B2B</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-quote">"La atención que da Bravío no la vi en ninguna otra agencia. Me mandan el reporte antes de la reunión, anticipan problemas y cuando pregunto me responden ese mismo día. Y los números acompañan: pasamos de gastar mal a invertir bien, con ROAS real."</p>
+      <div class="testi-person">
+        <div class="avatar">PG</div>
+        <div>
+          <div class="testi-name">Pablo García</div>
+          <div class="testi-role">Fundador · Empresa de servicios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta">
+  <h2>¿Listo para invertir <span>en serio</span><br>y crecer de verdad?</h2>
+  <p>En 30 minutos te mostramos exactamente cómo podríamos mejorar tus resultados actuales. Sin humo, sin PowerPoints genéricos.</p>
+  <div class="cta-row">
+    <a href="https://wa.me/541159484536?text=Hola!%20Quiero%20una%20auditoría%20gratuita%20de%20mis%20campañas%20con%20Bravío" target="_blank" class="btn-primary" style="font-size:15px;padding:18px 40px;">
+      💬 Escalar mis campañas
+    </a>
+    <a href="mailto:bravio.perfomance@gmail.com" class="btn-ghost" style="font-size:15px;padding:18px 40px;">
+      Enviar un email
+    </a>
+  </div>
+  <div class="cta-trust">
+    <div class="trust-item">Sin contratos permanentes</div>
+    <div class="trust-item">Resultados desde el día 1</div>
+    <div class="trust-item">Respuesta en menos de 4hs</div>
+    <div class="trust-item">Transparencia total</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="nav-logo" style="display:flex;align-items:center;gap:10px;">
+        <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100" height="100" rx="14" fill="#0e0e12"/>
+          <path d="M28 22h26c8 0 14 5 14 12 0 4-2 7-5 9 4 2 7 6 7 11 0 8-6 14-15 14H28V22z" fill="white"/>
+          <path d="M36 30v14h17c3.5 0 6-2.5 6-7s-2.5-7-6-7H36z" fill="#0e0e12"/>
+          <path d="M36 52v14h18c3.8 0 6.5-2.8 6.5-7s-2.7-7-6.5-7H36z" fill="#0e0e12"/>
+          <path d="M18 38l14 12-14 12V38z" fill="url(#pg2)"/>
+          <defs><linearGradient id="pg2" x1="18" y1="38" x2="32" y2="62" gradientUnits="userSpaceOnUse"><stop stop-color="#7B2FFF"/><stop offset="1" stop-color="#C084FC"/></linearGradient></defs>
+        </svg>
+        <span style="font-size:17px;font-weight:900;letter-spacing:-.02em;">BRAVÍO <span style="color:var(--purple-light)">PERFORMANCE</span></span>
+      </div>
+      <p class="footer-tagline">IA · Estrategia · Creatividad · Resultados</p>
+      <p class="footer-brand-desc">Agencia de performance digital que combina IA y expertise humano con una experiencia de cliente excepcional.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Servicios</h5>
+      <ul>
+        <li><a href="#services">Paid Media</a></li>
+        <li><a href="#services">IA Aplicada</a></li>
+        <li><a href="#services">Creatividad</a></li>
+        <li><a href="#services">Analytics</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Agencia</h5>
+      <ul>
+        <li><a href="#disney">Nuestra filosofía</a></li>
+        <li><a href="#process">Metodología</a></li>
+        <li><a href="#cases">Casos</a></li>
+        <li><a href="#plans">Planes</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contacto</h5>
+      <ul>
+        <li><a href="https://wa.me/541159484536" target="_blank">WhatsApp: +54 11 5948-4536</a></li>
+        <li><a href="mailto:bravio.perfomance@gmail.com">bravio.perfomance@gmail.com</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Bravío Performance. Todos los derechos reservados.</p>
+    <p>IA · Estrategia · Creatividad · Resultados 🚀</p>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/541159484536?text=Hola!%20Me%20interesa%20saber%20más%20sobre%20Bravío%20Performance" target="_blank" class="wa-float" title="Hablar con Bravío">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 90);
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Nav compact
+window.addEventListener('scroll', () => {
+  const n = document.getElementById('navbar');
+  const p = window.scrollY > 50 ? '13px 64px' : '20px 64px';
+  n.style.padding = window.innerWidth <= 768 ? '14px 24px' : p;
+});
+
+// Mobile
+function openNav() { document.getElementById('mobNav').classList.add('open'); }
+function closeNav() { document.getElementById('mobNav').classList.remove('open'); }
+</script>
+</body>
+</html>
